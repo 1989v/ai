@@ -1,11 +1,13 @@
 {
-  "verified": "2026-09-21",
-  "confidence": "secondary-source — 2026-08~09 리뷰 기사 기준. 잔액·비용 조회 도구가 있으면 그 값이 이 표를 이기고, 그때 이 파일을 갱신한다",
+  "verified": "2026-12-28",
+  "confidence": "공식 요금 페이지와 공식 블로그 기준. 둘이 다르면 높은 값을 쓰고 note 에 다른 값을 적는다. 탑업 단가만 2차 자료다. 잔액·비용 조회 도구가 있으면 그 값이 이 표를 이기고, 그때 이 파일을 갱신한다",
   "sources": [
-    "https://www.scopeful.org/blog/higgsfield-pricing-2026",
-    "https://www.layer3labs.io/guides/higgsfield-ai-pricing",
-    "https://www.pippit.ai/resource/higgsfield-genjutsu",
-    "https://github.com/QalaLabs/claude-higgsfield-mcp"
+    "https://higgsfield.ai/pricing.md",
+    "https://higgsfield.ai/pricing",
+    "https://higgsfield.ai/blog/higgsfield-genjutsu",
+    "https://higgsfield.ai/blog/higgsfield-pricing-explained",
+    "https://higgsfield.ai/creator-hub/help-center/credits/how-credits-work",
+    "https://www.versely.studio/blog/higgsfield-pricing-2026"
   ],
   "krw_per_usd_default": 1400,
   "providers": {
@@ -17,21 +19,18 @@
         "plus": { "usd_month": 59, "credits": 1200 },
         "ultra": { "usd_month": 129, "credits": 3000 }
       },
-      "free_path": "힉스필드 웹 UI 무료 생성(일일 한도 · 워터마크 · 모델 제한). 프롬프트와 순서만 내주고 사용자가 직접 돌린다 — ₩0",
+      "free_path": "힉스필드 웹에서 사용자가 직접 돌린다. 프롬프트와 순서만 내준다. 계정에 무료 생성이나 남은 크레딧이 있을 때만 ₩0 이다(무료 플랜은 월 크레딧이 없고 워터마크가 붙을 수 있다)",
       "models": {
-        "soul-2.0": { "kind": "image", "credits": 0.12, "note": "사진풍 인물" },
+        "soul-2.0": { "kind": "image", "credits": 0.125, "note": "사진풍 인물" },
         "nano-banana": { "kind": "image", "credits": 1 },
-        "nano-banana-pro": { "kind": "image", "credits": 2, "note": "참조 이미지 편집 · 텍스트 · 4K. 앵커·변신 후 이미지 기본" },
+        "nano-banana-pro": { "kind": "image", "credits": 2, "note": "참조 이미지 편집 · 텍스트. 앵커·변신 후 이미지 기본. 4K 로 뽑으면 4cr" },
         "flux-2-max": { "kind": "image", "credits": 4 },
-        "kling-3.0-720p-5s": { "kind": "video", "credits": 7 },
-        "kling-3.0-720p-5s-audio": { "kind": "video", "credits": 10 },
-        "veo-3.1-lite-8s": { "kind": "video", "credits": 8 },
-        "seedance-2.0-720p-5s": { "kind": "video", "credits": 22 },
-        "veo-3.1-4s": { "kind": "video", "credits": 29 },
-        "genjutsu-motion-transfer-480p-15s": { "kind": "video", "credits": 40, "note": "레퍼런스 영상 3~30초 · 참조 이미지 최대 30장" },
-        "genjutsu-motion-transfer-720p-15s": { "kind": "video", "credits": 104 },
-        "genjutsu-motion-transfer-1080p-15s": { "kind": "video", "credits": 144 },
-        "soul-character-training": { "kind": "training", "credits": 40, "note": "같은 인물을 여러 장면에 — 3회 이상 쓸 때만" }
+        "kling-3.0-720p-5s": { "kind": "video", "credits": 7, "note": "소리를 켜면 더 든다. 금액은 공식 표에 없다" },
+        "seedance-2.0-720p-5s": { "kind": "video", "credits": 30, "note": "요금 페이지는 약 22, 공식 블로그는 30" },
+        "veo-3.1-4s": { "kind": "video", "credits": 40 },
+        "genjutsu-motion-transfer-480p-15s": { "kind": "video", "credits": 45, "note": "레퍼런스 영상 4~30초 · 참조 이미지 최대 30장. 480p 는 공식 블로그에만 있다" },
+        "genjutsu-motion-transfer-720p-15s": { "kind": "video", "credits": 105 },
+        "genjutsu-motion-transfer-1080p-15s": { "kind": "video", "credits": 300, "note": "요금 페이지는 180, 공식 블로그는 300" }
       }
     }
   }

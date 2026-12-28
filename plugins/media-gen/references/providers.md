@@ -33,15 +33,16 @@
 
 URL 을 `job.json` 의 해당 입력에 `url` 필드로 적어 둔다.
 
-## 힉스필드 메모 (2026-09-21 확인)
+## 힉스필드 메모 (2026-09-21 확인, 요금은 2026-12-28 다시 확인)
 
 - 공식 MCP: `https://mcp.higgsfield.ai/mcp` (HTTP · OAuth). 등록 `claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp`
   → 세션에서 `/mcp` → higgsfield → Authenticate(브라우저). 인증 전엔 `tools/list` 도 401 이다.
 - 모델: 이미지 Nano Banana Pro · Soul 2.0 · Seedream · FLUX · GPT Image / 영상 Kling 3.0 · Seedance 2.0 · Veo 3.1 · Sora 2 · Wan / Genjutsu(모션 트랜스퍼·오브젝트 스왑, 2026-09-01 출시)
-- Genjutsu 모션 트랜스퍼: 레퍼런스 영상 **3~30초**, 참조 이미지 최대 30장. 15초 기준 480p 40cr · 720p 104cr · 1080p 144cr
-- 크레딧: 탑업 $1 = 16cr. 구독 Starter $19/270cr · Plus $59/1,200cr · Ultra $129/3,000cr (월, 이월 없음). 무료 플랜은 월 크레딧 0 + 워터마크
+- Genjutsu 모션 트랜스퍼: 레퍼런스 영상 **4~30초**, 참조 이미지 최대 30장. 15초 기준 480p 45cr · 720p 105cr · 1080p 300cr(요금 페이지에는 180cr)
+- 크레딧: 탑업 $1 = 16cr. 구독 Starter $19/270cr · Plus $59/1,200cr · Ultra $129/3,000cr (월간 결제, 이월 없음). 연간 결제는 Plus $30 · Ultra $45. 무료 플랜은 월 크레딧이 없고 워터마크가 붙을 수 있다
+- **Claude Code 에서 부르면 언제나 크레딧이 나간다.** 요금제에 든 무료·무제한 생성은 웹과 Claude 채팅 · Cowork · ChatGPT 의 MCP 에서만 된다
 - 웹 UI 무료 생성: 「무료 생성 사용하기」 탭이 보일 때만. 자동 로그인된 기존 계정엔 안 보일 수 있다
-- Soul Character(인물 학습) 40cr — 같은 인물로 **3회 이상** 만들 때만 값이 나온다
+- Soul ID(인물 학습)는 유료 플랜에서 사진 20장 이상으로 학습한다. 학습 비용은 공식 자료에 없어 단가표에 넣지 않았다. 같은 인물로 여러 번 만들 때만 쓴다
 - 단가 출처와 검증일은 `scripts/pricing.json`. 잔액·비용 조회 도구가 있으면 그 값으로 갱신한다
 
 ## 결과 파일 받기

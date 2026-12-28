@@ -90,10 +90,10 @@ class BudgetTest(unittest.TestCase):
                  "--krw-per-usd", "1400"])
         self.assertEqual(p.returncode, 0, p.stderr)
         est = json.loads((self.job / "estimate.json").read_text())
-        self.assertEqual(est["planned_credits"], 168.0)          # (4+4+104) × 1.5
+        self.assertEqual(est["planned_credits"], 169.5)          # (4+4+105) × 1.5
         self.assertEqual(est["planned_calls"], 8)                # ceil(5 × 1.5)
-        self.assertEqual(est["usd"], 10.5)                       # 168 × 0.0625
-        self.assertEqual(est["krw"], 14700)
+        self.assertEqual(est["usd"], 10.59)                      # 169.5 × 0.0625
+        self.assertEqual(est["krw"], 14831)
         self.assertIn("₩0 경로", (self.job / "estimate.md").read_text())
 
     def test_unknown_model_exits_4(self):
