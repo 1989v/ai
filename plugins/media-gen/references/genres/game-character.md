@@ -52,9 +52,9 @@ Neutral A-pose in all three views. {{BG}}. No text, no labels, no arrows.
 Expression sheet of the exact same character as the attached reference: 6 head-and-shoulders portraits in a 3×2 grid — neutral, happy, angry, surprised, sad, determined. Identical face, hair and colors. {{STYLE_LOCK}} {{BG}}. No text.
 ```
 ```text
-Action pose sheet of the exact same character as the attached reference: 4 full-body poses in a row — idle, run, attack, hit/damaged. Same proportions, outfit and palette {{PALETTE}}. {{STYLE_LOCK}} {{BG}}. No text, no effects that hide the body.
+Action pose sheet of the exact same character as the attached reference: 4 full-body poses in a row — idle, run, attack, hit/damaged. Four equal-size cells, one pose centered in each; the character drawn at the same scale in every cell, feet on one shared baseline, nothing crossing into the next cell. Same proportions, outfit and palette {{PALETTE}}. {{STYLE_LOCK}} {{BG}}. No text, no effects that hide the body.
 ```
-검수: 얼굴이 6칸 모두 같은 사람 · 포즈 4개에서 팔다리 길이 동일 · 손가락·무기 잡는 손 정상.
+검수: 얼굴이 6칸 모두 같은 사람 · 포즈 4개에서 팔다리 길이 동일 · 네 칸의 크기와 캐릭터 배율, 발 기준선이 같음(다르면 게임에서 덜컹거린다) · 손가락·무기 잡는 손 정상.
 
 ## 단계 4 — idle 클립(선택)
 앵커를 입력 이미지로, 5초.
