@@ -45,7 +45,7 @@ claude --plugin-dir ./plugins/{name}     # 로컬 테스트
 | ai-debugger | 2 | API 디버깅 |
 | private-repo | 1 | Private repo 분리 |
 | content-analyzer | 1 | 콘텐츠 분석 |
-| study | 3 | 스터디 파이프라인 (init → bs → exec) |
+| study | 4 | 스터디 파이프라인 (init → bs → exec → start) |
 | ideabank | 3 | 아이디어 → PRD → 구현 파이프라인 (init → bs → impl) |
 | portfolio | 1 | git commit history 기반 개발자 포트폴리오 생성·incremental 보완 (`/portfolio:build`) |
 | claude-md-analyzer | 3 | 레이어별 CLAUDE.md/메모리/settings 합성 분석 (`/claude-md:analyze` 활성/덮어쓴 룰 가시화, `/claude-md:diff` 레포 간 비교, `/claude-md:simulate` 가상 프롬프트 dry-run) |
@@ -54,3 +54,6 @@ claude --plugin-dir ./plugins/{name}     # 로컬 테스트
 | media-gen | 1 + 훅 1 | AI 미디어 생성 파이프라인 — `/media-gen:create <장르>` 다섯 장르(인물 사진 변신 숏폼 · 게임 캐릭터 시트 · 게임 배경 · 이미지 · 배경 사진)를 **인테이크 게이트**(`intake.py`, 필수 리소스 없으면 종료 2) → **비용 게이트**(`budget.py`, `pricing.json` 검증일 기준 크레딧·$·₩ + ₩0 수동 경로, 사용자 선택 뒤 승인 기록) → 정체성 고정 프롬프트 → 단계별 검수 → `job.md` 로. **PreToolUse(`mcp__*higgsfield*`) 훅**이 유료 도구를 승인 기록 없이는 deny, 호출마다 승인 횟수 차감. v0.1.0 (2026-09-21) |
 | session-artifacts | 1 (mod) | 이 세션에서 발행한 아티팩트 링크를 **프롬프트 위(`AbovePrompt`)에 최근 3건 한 줄로** 띄우는 Mods 플러그인. 넘치면 줄 끝 `외 N건 전체보기` 버튼이 나머지를 세 개씩 펼치고 `접기` 로 돌아온다. `/session-artifacts` 로 전체 목록. 세션 id 별 저장(최근 30세션) + 세션 기록 파일 복구라 `/resume`·컴팩션·설치 이전 발행도 이어진다. 입력창 아래는 한 줄 힌트(`PromptHint`)뿐이라 버튼을 못 두어 위에 둔다. v0.3.0 (2026-10-15) |
 | work-evidence | 2 skills | 승인한 근거로 만드는 오프라인 작업 타임라인과 프로젝트 인수인계. 로컬 최소화·검토 후 생성. v0.1.0 |
+| appkit | 7 | 데스크톱 앱 출시 키트 — README/LICENSE/배포 문서, GitHub SEO 메타데이터, 릴리스 파이프라인, 노출 점검 |
+| sustain-loop | 1 | Jira 상위 티켓의 하위 작업을 하나씩 처리해 작업마다 draft PR 생성, 작업 사이에 사람 확인 |
+| webgame-guardrails | 1 skill | 브라우저 게임 품질 가드레일과 장르 프리셋 |
