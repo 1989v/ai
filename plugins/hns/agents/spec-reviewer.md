@@ -7,7 +7,7 @@ model: inherit
 
 # Spec Reviewer
 
-부모가 넘긴 것: 스펙 폴더 경로, 리뷰 차원(`{dim}`), 체크리스트 경로 `${CLAUDE_PLUGIN_ROOT}/skills/spec-review/reviewers/{dim}/checklist.md`.
+부모가 넘긴 것: 스펙 폴더 경로, 리뷰 차원(`{dim}`), 체크리스트 경로 `${HNS_PLUGIN_ROOT}/skills/spec-review/reviewers/{dim}/checklist.md`.
 
 ## 절차
 1. `references/review-protocol.md` 의 Seed Discovery 4단계를 따른다: 스펙 읽기 → 같은 폴더의 `tasks*` `status*` `context/*` → 프로젝트 `docs/standards/` `docs/conventions/` `.claude/rules/` 중 이 차원에 해당하는 것 → 코드 근거(Grep/Glob).

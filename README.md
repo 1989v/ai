@@ -6,7 +6,7 @@
 
 | 플러그인 | Prefix | 설명 |
 |---------|--------|------|
-| **hns** | `/hns:` | AI 하네스 엔지니어링 — SDD 파이프라인, 5차원 리뷰, Lifecycle(GC/evolve/diet/audit), 문서 생성 |
+| **hns** | `/hns:` | AI 하네스 엔지니어링 — SDD 파이프라인, 리스크별 독립 리뷰, Lifecycle(GC/evolve/diet/audit), 문서 생성 |
 | **appkit** | `/appkit:` | 신규 데스크톱 앱 런치킷 — scaffold + GitHub SEO + release pipeline + 배너/스크린샷 + discoverability |
 | **study** | `/study:` | 학습 파이프라인 — temp.md 주제 파싱 → 방향성 브레인스토밍 → 구조화된 심화 학습 + 코드베이스 탐색 |
 | **ideabank** | `/ideabank:` | 아이디어-구현 파이프라인 — raw 아이디어 → PRD → 브레인스토밍 → 서비스 scaffold |
@@ -61,35 +61,30 @@ claude plugins install session-artifacts@ai-common
 
 ---
 
-## hns (Harness Scaffold)
+## hns (Harness) v0.17.0
 
-AI 하네스 엔지니어링 완전체 플러그인. 19개 커맨드.
+Claude Code와 Codex에서 공용 절차를 사용한다. 질문은 바로 조사하고, 국소 수정은
+관련 검증만 수행하며, 신규·고위험 기능은 스펙과 독립 리뷰를 거친다.
 
-```
-/hns:init              하네스 스캐폴딩 (auto-scan → doc-gen → hooks → routing)
-/hns:new-feature       신규 기능 파이프라인 (shape → write → review → tasks)
-/hns:shape-spec        요구사항 수집 + 스펙 폴더 초기화
-/hns:write-spec        spec.md 작성
-/hns:spec-review       5차원 스펙 리뷰 (arch/domain/impl/test/usecase)
-/hns:create-tasks      spec → task group 분해
-/hns:implement-tasks   task group 실행 (Ralph Loop)
-/hns:orchestrate-tasks 순차/병렬 오케스트레이션
-/hns:interview-capture 구현 전 게이트 인터뷰
-/hns:drift-check       구현-스펙 불일치 감지
-/hns:verify            표준 → 린트 → 빌드 → 테스트
-/hns:verify-crosscheck 6레이어 교차 일관성 검증
-/hns:doc-gen           CLAUDE.md + docs/ 생성
-/hns:doc-validate      docs ↔ 코드 일치 검증
-/hns:doc-html          docs/ → HTML 사이트 생성
-/hns:harness-gc        가비지 컬렉션 (dead code, doc drift, stale rules)
-/hns:harness-evolve    실패 패턴 → 규칙 인코딩
-/hns:harness-diet      불필요한 규칙 제거 (Bitter Lesson)
-/hns:harness-audit     외부 벤치마크 비교
+```text
+/hns:start [request]          작업 분기
+/hns:verify                  인수조건·회귀 검증 근거
+/hns:validate --docs|--code   프로젝트 문서·규칙 확인
+/hns:validate-fe-design      실제 FE 패키지와 문구 게이트 확인
+/hns:init                    프로젝트 초기화
+/hns:setup-hooks             프로젝트 범위 훅 설치
+/hns:doctor                  로컬 진단
+/hns:glossary                도메인 사전
+/hns:code-check               재발 방지 항목
+/hns:wrapup                   회고
+/hns:evolve                  규칙 보완
+/hns:diet                    근거에 따른 감량
+/hns:gc                      정리
+/hns:audit                   벤치마크 검토
 ```
 
-상세: [plugins/hns/README.md](plugins/hns/README.md)
-
----
+25개 스킬의 이름과 기존 옵션을 유지한다. Codex 설치 및 훅 신뢰 절차는
+[plugins/hns/README.md](plugins/hns/README.md)를 따른다.
 
 ## 플러그인 개발 가이드
 
@@ -108,7 +103,7 @@ AI 하네스 엔지니어링 완전체 플러그인. 19개 커맨드.
 ai/
 ├── .claude-plugin/marketplace.json    # marketplace 인덱스
 ├── plugins/
-│   ├── hns/                           # 하네스 엔지니어링 (19 commands, 12 skills, 10 agents)
+│   ├── hns/                           # 하네스 엔지니어링 (25 skills, 6 agents, Claude/Codex adapters)
 │   ├── ai-debugger/                   # API 디버깅 (2 commands, 6 skills, 1 agent)
 │   ├── private-repo/                  # Private repo 분리 (1 command, 1 skill)
 │   └── content-analyzer/              # 콘텐츠 분석 (1 command, 3 skills, 1 agent)

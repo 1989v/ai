@@ -14,7 +14,7 @@
 핸들러 5종: `command`(셸) · `http`(POST) · `mcp_tool` · `prompt`(빠른 모델 판정) · `agent`(서브에이전트 검증).
 공통 필드: `type` `if`(권한 규칙 필터, 예 `"Bash(git commit *)"`) `timeout` `statusMessage` `once`(스킬/에이전트 훅만).
 command 필드: `command` `args`(있으면 exec 형) `async` `asyncRewake` `shell`.
-경로 변수: `${CLAUDE_PROJECT_DIR}` `${CLAUDE_PLUGIN_ROOT}` `${CLAUDE_PLUGIN_DATA}`.
+경로 변수: `${CLAUDE_PROJECT_DIR}` `${HNS_PLUGIN_ROOT}` `${CLAUDE_PLUGIN_DATA}`.
 
 ## 자주 쓰는 이벤트
 

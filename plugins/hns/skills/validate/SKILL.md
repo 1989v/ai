@@ -1,10 +1,12 @@
 ---
 name: validate
-description: Use to validate a project against its harness rules — docs consistency (docs → code), code compliance (rules → code), and cross-layer consistency between docs, specs, tasks, and code.
+description: Use when checking project documentation or code against project rules.
 argument-hint: "[--docs | --code | --crosscheck]"
 ---
 
 # /hns:validate
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 ## Purpose
 문서 일관성 검증(docs 모드)과 코드 규칙 준수 검증(code 모드)을 통합 제공한다.
@@ -19,7 +21,7 @@ argument-hint: "[--docs | --code | --crosscheck]"
 ```
 
 ## Required Inputs
-- CLAUDE.md and docs/ must exist
+- Applicable project guidance (AGENTS.md/CLAUDE.md) and relevant docs, when present
 - 프로젝트 소스 코드
 
 ## Expected Outputs
@@ -63,7 +65,7 @@ docs/architecture/에 명시된 패키지 구조:
 
 docs/index.yml이 존재하면:
 - 실제 docs/ 디렉토리를 스캔하여 index.yml에 누락된 문서를 감지
-- 누락된 문서를 index.yml에 자동 추가 (keywords는 파일 내용에서 추출)
+- 누락된 문서를 보고만 한다. `--docs`는 index·lock·문서를 쓰지 않는다. 갱신은 별도 승인된 gc/doc-gen 작업에서 한다.
 - 이미 등록된 문서 중 파일이 삭제된 항목은 ⚠ WARN으로 보고
 
 ### Check 6: 정책 vs 코드 일관성
@@ -83,7 +85,7 @@ docs/policies/ 하위 문서에 명시된 규칙:
 ### Step 0: 프로젝트 게이트 먼저 — 프로그램으로 판정할 수 있는 건 읽어서 판정하지 않는다
 
 CLAUDE.md(또는 `docs/architecture/overview.md`, `docs/standards/agent-behavior.md`)에 구조·규칙 게이트
-명령이 있으면(예: `./gradlew verifyArchitecture`, `npm run lint:arch`) **먼저 실행하고 결과 줄을 인용한다.**
+명령이 있으면(예: `./gradlew verifyArchitecture`, `npm run lint:arch`) **유효한 기존 근거가 없을 때만 실행하고 결과 줄을 인용한다.**
 아래 Check 가운데 그 게이트가 이미 판정하는 항목은 샘플을 다시 읽지 않고 게이트 결과로 채운다.
 
 게이트가 없는 규칙이라도 import·파일명·정규식으로 참/거짓이 나오는 것(금지 import, 네이밍, 반환 타입,
@@ -92,88 +94,17 @@ CLAUDE.md(또는 `docs/architecture/overview.md`, `docs/standards/agent-behavior
 테스트 규칙을 샘플로 판정하던 동안 아무것도 검사하지 않는 StringSpec 네 개가 레포에 남아 있었다.
 LLM 판정은 판단이 필요한 것(레이어 배치의 적절성, 규칙의 의도적 예외 여부)에만 쓴다.
 
-### Check 1: 아키텍처 원칙 준수
+### Project-derived checks
 
-CLAUDE.md와 docs/architecture/에 명시된 아키텍처 규칙:
-- **의존성 방향**: domain 모듈이 Spring/JPA에 의존하지 않는지 확인
-  - domain 모듈의 build.gradle.kts에 spring-boot, JPA 의존성 없음 검증
-  - domain 소스에서 `@Entity`, `@Repository`, `@Service` 등 Spring 어노테이션 사용 없음 검증
-- **서비스 간 DB 직접 접근 금지**: 다른 서비스의 DB 설정이나 Entity를 import하지 않는지
-- **레이어 구조**: 각 서비스가 domain/application/infrastructure/presentation 구조를 따르는지
+프로젝트 지시(런타임별 AGENTS.md/CLAUDE.md), 관련 architecture·standards·conventions
+에서 이번 변경에 적용되는 규칙과 기존 게이트를 뽑는다. 아키텍처 경계·패키지·테스트
+도구·메시징·응답 형식·빌드 구성은 프로젝트가 정한다. 공용 HNS가 특정 스택을 강제하지 않는다.
+기존 게이트가 판정한 규칙은 그 결과를 재사용하고, 의미 판단이 필요한 부분만 코드와 대조한다.
+규칙/게이트가 없으면 N/A 또는 UNVERIFIED 사유를 남기며 새 규칙을 지어내지 않는다.
+[공용 검증 계약](../../references/work-contract.md)에 따라 같은 명령을 반복하지 않는다.
 
-### Check 2: 패키지 네이밍 컨벤션
-
-CLAUDE.md에 명시된 `{base_package}.{service}` 패턴:
-- 각 서비스의 base package가 `{base_package}.{service}`로 시작하는지
-- domain/application/infrastructure/presentation 하위 구조가 컨벤션과 일치하는지
-- model/, policy/, event/, exception/ 등 세부 패키지가 적절한 레이어에 위치하는지
-
-### Check 3: 테스트 규칙 준수
-
-CLAUDE.md에 명시된 테스트 규칙:
-- 테스트 프레임워크: Kotest BehaviorSpec 사용 여부 (Mockito 사용 금지 확인)
-- 테스트 더블: MockK 사용 여부
-- Domain 테스트: Mock 미사용 순수 단위 테스트인지
-- Application 테스트: Outbound Port만 MockK으로 Mock하는지
-- 파일 이름: 구현체 + `Test` suffix 규칙
-
-### Check 4: Kafka 토픽 컨벤션
-
-CLAUDE.md에 명시된 `{domain}.{entity}.{event}` 형식:
-- Producer에서 발행하는 토픽명이 컨벤션과 일치하는지
-- Consumer Group ID가 `{service}-{purpose}` 형식인지
-
-### Check 5: API 응답 포맷
-
-모든 Controller가 `ApiResponse<T>`를 반환하는지:
-- RestController의 반환 타입 샘플 확인
-- 에러 응답도 ApiResponse 포맷을 따르는지
-
-### Check 6: 빌드/모듈 규칙
-
-- common 모듈: bootJar 없이 jar만 생성하는지
-- 서비스 모듈: common에 implementation 의존하는지
-- 버전 관리: gradle/libs.versions.toml에서 중앙 관리되는지
-- Java toolchain: JavaLanguageVersion.of(25) 통일
-
----
-
-## Output Format
-
-```
-## Validation Report — {date}
-
-### Docs Validation
-  ✓ CLAUDE.md 모듈 구조 — 모든 모듈 디렉터리 존재
-  ✓ 문서 상호 참조 — 모든 링크 유효
-  ⚠ platform-overview.md — 신규 인프라 미반영
-
-### Code Validation
-  ✓ 아키텍처 원칙 — domain 모듈 Spring 의존성 없음
-  ✓ 패키지 네이밍 — {base_package}.{service} 패턴 준수
-  ✗ 테스트 규칙 — {service}:domain에 MockK 사용 발견 (Mock 금지 위반)
-  ✓ Kafka 토픽 — 컨벤션 일치
-  ✓ API 응답 포맷 — ApiResponse<T> 준수
-
----
-총 검증 항목: 11
-✓ 통과: 9  ⚠ 경고: 1  ✗ 오류: 1
-```
-
-## 심각도 레벨
-
-- **✓ 통과**: 규칙과 실제가 일치
-- **⚠ 경고**: 부분적 불일치 또는 검증 불가 (샘플 부족)
-- **✗ 오류**: 명확한 규칙 위반
-
-## 오류 발견 시 처리
-
-오류(✗)가 발견되면:
-1. 사용자에게 상세 보고 (파일 경로, 라인 번호, 위반 내용)
-2. 수정 옵션 제안:
-   - **코드 수정**: 규칙에 맞게 코드 변경
-   - **규칙 수정**: 의도적 예외라면 docs/CLAUDE.md에 예외 명시
-   - **무시**: 일회성 예외로 기록
+출력: 규칙 출처·검사 범위·PASS/WARN/FAIL/UNVERIFIED·파일:줄 또는 명령/결과.
+명확한 위반은 FAIL, 근거 부족은 UNVERIFIED다. 수정은 별도 승인 범위에 따른다.
 
 ## Mode 3: Crosscheck (`--crosscheck`)
 
@@ -189,7 +120,7 @@ CLAUDE.md에 명시된 `{domain}.{entity}.{event}` 형식:
 | 6 tasks ↔ code | 완료 표시 task 의 구현 실재, 미완료 task 의 코드 선존재, task 에 매핑되지 않은 변경 |
 | 7 repo ↔ 지식베이스 (`HNS_KB_PATH` 있을 때) | `kb-search.sh` 로 living 페이지(현황판·플랫폼 entity)를 찾아 레포의 인프라·모듈·정책 서술과 대조. 모순은 `[[page]] (볼트, updated)` 와 레포 파일:줄을 나란히 보고 — 레포가 진실, 볼트 갱신은 `obsidian-organize` 로 |
 
-출력: 레이어별 PASS/WARN/FAIL 표 + 상세. 스펙 폴더가 있으면 `CROSSCHECK_REPORT.md` 를 거기에, 없으면 루트에.
+출력: 레이어별 PASS/WARN/FAIL 표 + 상세. 기본은 대화로 보고한다. 파일 보고서는 요청한 경로에만 쓴다.
 
 ## 제약
 

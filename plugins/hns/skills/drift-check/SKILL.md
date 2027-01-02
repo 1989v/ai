@@ -1,10 +1,12 @@
 ---
 name: drift-check
-description: Use to check whether an implementation has drifted from its hns spec — document-state, contract, verification, and decision drift with file:line evidence.
+description: Use to check whether an implementation has drifted from its hns spec.
 user-invocable: false
 ---
 
 # drift-check
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 입력: 스펙 폴더(`spec.md` `tasks.md` `context/*` `status.md`). 출력: `context/drift-check.md`.
 

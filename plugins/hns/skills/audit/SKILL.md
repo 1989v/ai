@@ -7,6 +7,8 @@ argument-hint: "[url | repo path | auto]"
 
 # /hns:audit
 
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
+
 ## Purpose
 외부 소스와 비교하여 하네스 개선 기회를 식별한다.
 

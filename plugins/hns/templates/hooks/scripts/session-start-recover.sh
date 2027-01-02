@@ -6,27 +6,20 @@ set -u
 hns_input
 reason=$(hns_field start_reason); [ -z "$reason" ] && reason=$(hns_field source)
 
+# Recent progress is a recovery candidate, not permission to resume unrelated work.
 progress=$(ls -t "$HNS_PROJECT"/docs/specs/*/context/progress.md 2>/dev/null | head -1)
-kb=$(hns_cfg HNS_KB_PATH ""); kb_line=""
-if [ -n "$kb" ] && [ -f "$kb/wiki/index.md" ]; then
-  n=$(find "$kb/wiki" -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
-  last=$(grep '^## \[' "$kb/wiki/log.md" 2>/dev/null | tail -1 | sed -e 's/ *→.*$//' -e 's/^## \[[^]]*\] *[^|]*| *//' | cut -c1-120)
-  kb_line="지식베이스: $(basename "$kb") ($n pages, 마지막 ingest: ${last:-없음}) — 질의·기능 요청을 받으면 kb-search 를 한 번 돌리고(hns:kb, 읽기 전용) 관련 페이지가 있을 때만 읽는다"
-fi
-[ -z "$progress" ] && [ -z "$kb_line" ] && exit 0
-if [ -z "$progress" ]; then
-  printf '%s' "$kb_line" | hns_emit SessionStart additionalContext; exit 0
-fi
+[ -z "$progress" ] && exit 0
+kb_line=""
 spec_dir=$(dirname "$(dirname "$progress")")
 rel=${spec_dir#"$HNS_PROJECT"/}
 
 {
   echo "## hns 진행 상태 복구 (SessionStart: ${reason:-unknown})"
-  echo "활성 스펙: $rel"
+  echo "최근 진행 기록 후보: $rel — 현재 요청과 같은 작업일 때만 이어간다"
   [ -n "$kb_line" ] && echo "$kb_line"
   echo
   echo "### progress.md"
-  head -60 "$progress"
+  head -30 "$progress"
   if [ -f "$spec_dir/context/key-decisions.md" ]; then
     echo; echo "### key-decisions.md (최근 항목)"
     grep -E '^### ' "$spec_dir/context/key-decisions.md" | tail -3
@@ -38,6 +31,6 @@ rel=${spec_dir#"$HNS_PROJECT"/}
   echo; echo "### 최근 커밋"
   git -C "$HNS_PROJECT" log --oneline -5 2>/dev/null || echo "(git 없음)"
   echo
-  echo "시작 루틴: 위 progress 의 다음 단계부터 이어간다. 이어가기 전에 이전 작업의 빌드/테스트를 한 번 돌려 깨진 상태가 아닌지 확인한다. 완료된 task group 을 다시 구현하지 않는다."
+  echo "같은 작업을 이어갈 때만 기존 분석과 검증 근거를 재사용한다. 코드·통합·환경 변경이나 근거 부족일 때만 관련 검증을 실행한다. 새 요청이면 그 범위부터 시작한다."
 } | hns_emit SessionStart additionalContext
 exit 0

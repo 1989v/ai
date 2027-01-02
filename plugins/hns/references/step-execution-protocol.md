@@ -31,12 +31,9 @@
 ### 2) 순차 실행 루프
 `index.json`의 첫 `pending` step부터:
 1. **subagent 위임** — `hns:implementer` 에게 위임(테스트 포함). 프롬프트 = `step{N}.md` 본문 + 가드레일 + 이전 완료 step의 `summary` 누적. subagent는 자기 컨텍스트에서 실행.
-2. **AC 검증** — step에 적힌 검증 커맨드 실행.
-3. **상태 기록** — `index.json` 업데이트:
-   - 통과 → `completed` + `summary`(산출물 한 줄: 생성 파일·핵심 결정) + `completed_at`
-   - 3회 수정 후 실패 → `error` + `error_message` → **중단**
-   - 사용자 개입 필요(API키·인증·수동설정) → `blocked` + `blocked_reason` → **중단**
-4. **자가 교정** — 실패 시 직전 `error_message`를 다음 시도 프롬프트에 피드백, 최대 3회.
+2. **AC 계획** — 검증 명령과 범위를 최종 통합 검증 담당에게 넘긴다. step별 테스트를 중복 실행하지 않는다.
+3. **상태 기록** — `completed`는 구현 체크포인트다. `summary`에 `implemented; awaiting integrated verification`를 기록하고 검증 체크는 비워 둔다. BLOCK·필수 승인·새 블로커는 즉시 중단한다.
+4. **통합 검증** — 모든 step 통합 후 한 담당자가 [공용 계약](work-contract.md)에 따라 AC·회귀·필수 게이트를 실행한다. 해당 코드/환경의 유효한 근거는 재사용한다. 실패 수정 후 관련 항목만 재실행하며 두 번 연속 개선이 없으면 중단한다.
 5. **커밋** — step 완료마다 `feat({phase}): step {N} — {name}` 커밋 (체크포인트).
 
 ### 3) Resume
@@ -57,7 +54,7 @@
 |--------|------|------|
 | `pending` | 미실행 | — |
 | `completed` | AC 통과 | `completed_at`, `summary` |
-| `error` | 3회 후 실패 | `failed_at`, `error_message` |
+| `error` | 공용 중단 기준 도달 | `failed_at`, `error_message` |
 | `blocked` | 휴먼 게이트 | `blocked_at`, `blocked_reason` |
 
 `status.md`(서술형 진행 노트)와 **병행** — 기계용 상태 머신(resume) + 사람용 노트의 역할 분리. (2026-04-06 벤치마크 "structured state + unstructured notes" 원칙.)

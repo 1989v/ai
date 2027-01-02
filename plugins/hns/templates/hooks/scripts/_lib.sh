@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # hns 훅 공용 함수. 각 스크립트가 `. "$(dirname "$0")/_lib.sh"` 로 읽는다.
-# 설정 우선순위: 환경변수 > .claude/hns-hooks.env > 기본값.
-HNS_PROJECT="${CLAUDE_PROJECT_DIR:-$PWD}"
+# 설정 우선순위: 환경변수 > Codex 로컬 env(해당 런타임) > Claude 로컬 env > 기본값.
+HNS_PROJECT="${HNS_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}"
 HNS_ENV_FILE="$HNS_PROJECT/.claude/hns-hooks.env"
+HNS_CODEX_ENV_FILE="$HNS_PROJECT/.codex/hns-hooks.env"
 
 hns_cfg() { # hns_cfg NAME DEFAULT
   local v
   eval "v=\${$1:-}"
+  if [ -z "$v" ] && [ "${HNS_RUNTIME:-claude}" = "codex" ] && [ -f "$HNS_CODEX_ENV_FILE" ]; then
+    v=$(sed -n "s/^$1=//p" "$HNS_CODEX_ENV_FILE" | head -1 | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")
+  fi
   if [ -z "$v" ] && [ -f "$HNS_ENV_FILE" ]; then
     v=$(sed -n "s/^$1=//p" "$HNS_ENV_FILE" | head -1 | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")
   fi

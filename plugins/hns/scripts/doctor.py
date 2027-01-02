@@ -293,22 +293,23 @@ def layer1_index_integrity(root: Path, layer: LayerResult) -> None:
 def layer2_agent_guidance(root: Path, layer: LayerResult) -> None:
     claude_md = root / "CLAUDE.md"
     agents_md = root / "AGENTS.md"
-    if not claude_md.exists():
+    guidance = agents_md if agents_md.exists() else claude_md
+    if not guidance.exists():
         layer.record(Finding(layer.id, SEV_FAIL, "L2-01",
-                             "CLAUDE.md missing at repo root",
-                             "CLAUDE.md",
+                             "AGENTS.md or CLAUDE.md missing at repo root",
+                             "AGENTS.md / CLAUDE.md",
                              "run `/hns:init` or create a root agent guide"))
     else:
-        text = _read_text(claude_md)
+        text = _read_text(guidance)
         if len(text.strip()) < 40:
             layer.record(Finding(layer.id, SEV_WARN, "L2-02",
-                                 "CLAUDE.md is suspiciously short",
-                                 "CLAUDE.md"))
+                                 f"{guidance.name} is suspiciously short",
+                                 guidance.name))
         lowered = text.lower()
         if "build" not in lowered and "test" not in lowered and "run" not in lowered:
             layer.record(Finding(layer.id, SEV_WARN, "L2-03",
-                                 "CLAUDE.md lacks build/test/run guidance",
-                                 "CLAUDE.md",
+                                 f"{guidance.name} lacks build/test/run guidance",
+                                 guidance.name,
                                  "add a Build or Commands section"))
 
     if not agents_md.exists() and not claude_md.exists():
@@ -458,7 +459,7 @@ def layer5_mcp_surface(root: Path, layer: LayerResult) -> None:
     settings_files = _find_claude_settings(root)
     if not settings_files:
         layer.record(Finding(layer.id, SEV_PASS, "L5-00",
-                             "no project-level .claude/settings*.json — MCP surface unobservable",
+                             "no Claude project settings; Codex MCP/plugins are not assessed by this layer",
                              ".claude/"))
         return
 

@@ -1,11 +1,13 @@
 ---
 name: doctor
-description: Use to run the layered docs/harness health check (index integrity, agent guidance, harness alignment, evidence coverage, MCP surface) and get a PASS/WARN/FAIL score — diagnosis only.
+description: Use to run the layered docs/harness health check (index integrity, agent guidance, harness alignment, evidence coverage, MCP surface) and get a PASS/WARN/FAIL score.
 when_to_use: 문서 헬스체크, 독터, doctor, 진단
 argument-hint: "[--strict] [--output-md path] [--output-json path]"
 ---
 
 # /hns:doctor
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 ## Purpose
 프로젝트 문서/하네스 구조를 5개 레이어로 진단한다.
@@ -34,12 +36,12 @@ argument-hint: "[--strict] [--output-md path] [--output-json path]"
 
 ### 기본
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py" .
+python3 "${HNS_PLUGIN_ROOT}/scripts/doctor.py" .
 ```
 
 ### CI 모드 (strict + 파일 저장)
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py" . \
+python3 "${HNS_PLUGIN_ROOT}/scripts/doctor.py" . \
   --strict \
   --output-md docs/verify/DOCTOR_REPORT.md \
   --output-json docs/verify/DOCTOR_REPORT.json
@@ -47,7 +49,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py" . \
 
 ### pre-commit 모드 (non-blocking)
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py" . --warn-only
+python3 "${HNS_PLUGIN_ROOT}/scripts/doctor.py" . --warn-only
 ```
 
 ## Idempotency

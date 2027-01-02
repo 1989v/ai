@@ -1,14 +1,22 @@
 ---
 name: evolve
-description: Use to encode a repeated agent failure or a user correction into the harness so it does not recur — routes it to auto memory, a path-scoped rule, a hook, CLAUDE.md, or a skill, and records the change.
+description: Use to encode a repeated agent failure or a user correction into the harness so it does not recur.
 disable-model-invocation: true
 argument-hint: "[failure description]"
 ---
 
 # /hns:evolve
 
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
+
+## 런타임 대상
+Codex는 AGENTS.md·공용 docs·프로젝트 `.codex/hooks.json`을 사용한다.
+Claude auto memory·`.claude/rules`·prompt hook 예시는 Claude에 한정한다.
+현재 런타임에 없는 자동 기억·도구·트리거를 설치됐다고 주장하지 않는다.
+같은 실패의 KB 결과가 있으면 재사용하며 새 외부 기록이나 텔레메트리는 만들지 않는다.
+
 ## 입력
-실패 설명(사용자 제공 또는 최근 세션에서 감지: 검증 루프 3회 초과, spec-review BLOCK, verify 실패, "이거 하지 마").
+실패 설명(사용자 제공 또는 최근 세션에서 감지: 검증 반복 한도 도달, spec-review BLOCK, verify 실패, "이거 하지 마").
 
 ## 분류 → 대상
 | 교정의 성격 | 대상 | 이유 |
@@ -38,7 +46,7 @@ argument-hint: "[failure description]"
 조언(①)만 산문을 남긴다 — ②③으로 옮긴 규칙은 산문에서 지운다(중복 정본 금지).
 
 ## 절차
-1. 실패를 한 문장으로 적고, 위 표에서 대상을 **하나** 고른다. 두 곳에 같은 규칙을 쓰지 않는다. 먼저 `"${CLAUDE_PLUGIN_ROOT}/skills/kb/kb-search.sh" <키워드>` 로 같은 패턴의 개념 페이지가 있는지 본다 — 있으면 새 규칙 대신 그 페이지를 링크한다(`hns:kb`).
+1. 실패를 한 문장으로 적고, 위 표에서 대상을 **하나** 고른다. 두 곳에 같은 규칙을 쓰지 않는다. 먼저 `"${HNS_PLUGIN_ROOT}/skills/kb/kb-search.sh" <키워드>` 로 같은 패턴의 개념 페이지가 있는지 본다 — 있으면 새 규칙 대신 그 페이지를 링크한다(`hns:kb`).
 2. **더하기 전에 빼기를 본다.** 실패가 예외 경로(우회 통로·hotfix·수동 모드)에서 나왔으면, 규칙을 더하기 전에 **그 경로의 범위를 줄일 수 있는지** 먼저 검토한다. 예외 통로에 규칙을 덧대면 정규 트랙만큼 무거워지고, 그러면 아무도 안 쓴다. 이미 훅·스크립트가 막고 있는 것을 산문으로 다시 쓰지 않는다.
 3. **새 단계·플래그·상태값을 만든다면 네 시점을 한 번에 정의한다** — 만들 때 · 끝날 때 · 중단할 때 · 복귀할 때. 하나라도 비면 만들지 않는다. 절반만 정의된 상태값은 다음 세션이 해석하지 못하고, 그 공백이 다시 규칙 추가를 부른다.
 4. 제안(규칙 문장 + 대상 파일 + 이유)을 보여주고 승인을 받는다.

@@ -8,6 +8,8 @@ argument-hint: "[full|diagnose|off] [--repo owner/repo]"
 
 # /hns:health-mode
 
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
+
 ## Purpose
 docs-health 워크플로의 `HNS_DOCS_HEALTH_MODE` GitHub repo variable을 조회/변경한다.
 PR 없이 즉시 적용되며, 다음 workflow run 부터 효과 발생.

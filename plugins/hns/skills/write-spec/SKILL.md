@@ -1,10 +1,12 @@
 ---
 name: write-spec
-description: Use to write spec.md from shaped requirements in an hns spec folder — structure, quality contract, and documentation-only constraints.
+description: Use to write spec.md from shaped requirements in an hns spec folder.
 user-invocable: false
 ---
 
 # write-spec
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 입력: `planning/requirements.md` (+ `planning/visuals/`, `context/open-questions.yml`). 출력: `spec.md`.
 

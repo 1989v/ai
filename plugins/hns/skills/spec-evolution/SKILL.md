@@ -1,10 +1,12 @@
 ---
 name: spec-evolution
-description: Use while implementing a spec-driven feature when a new edge case, contract gap, or requirement change is discovered — governs open-questions.yml and append-only spec amendments.
+description: Use while implementing a spec-driven feature when a new edge case, contract gap, or requirement change is discovered.
 user-invocable: false
 ---
 
 # Spec Evolution
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 ## 원칙
 - **Unknown first**: 예상 밖 발견은 코드로 해결하기 전에 `context/open-questions.yml` 에 적는다.

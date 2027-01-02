@@ -1,11 +1,13 @@
 ---
 name: glossary
-description: Use to build or evolve the project's domain glossary (ubiquitous language) — 8-source deep analysis classifying terms into Aggregate / Entity / VO / Service / Event / Policy / Port with quality gates; also resolves term conflicts.
+description: Use to build or evolve the project's domain glossary (ubiquitous language).
 when_to_use: 유비쿼터스 언어, 용어 사전, 도메인 사전, glossary, 용어 정리, 용어 충돌
 argument-hint: "[--deep|--shallow] [--conflict term] [--review] [--bc name]"
 ---
 
 # /hns:glossary
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 도메인 유비쿼터스 사전(`docs/product/glossary.md` 또는 BC별 `{bc}/glossary.md`)을 **8-phase 깊이 분석**으로 구축·갱신한다.
 

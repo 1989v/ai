@@ -1,11 +1,13 @@
 ---
 name: code-check
-description: Use to record a code check that must be re-verified on every future change — a defect worth remembering, a user correction about code, or a finding kept by review. Judges promotion in a fresh context, then appends to docs/checks/ with its source. This is the only entrance to those files.
+description: Use to record a code check that must be re-verified on every future change.
 when_to_use: 체크리스트에 넣어줘, 이거 항상 확인하게, 코딩 때 꼭 보게, 새 검토항목, 재발 방지
 argument-hint: "[check description] [--scope common|<module>]"
 ---
 
 # /hns:code-check
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 **흉터 목록의 유일한 입구.** `docs/checks/*.md` 는 이 스킬만 쓴다 — 다른 스킬·에이전트·세션이 직접 append 하지 않는다.
 
@@ -37,7 +39,7 @@ argument-hint: "[check description] [--scope common|<module>]"
 ## 2. 행선지
 - **전 모듈에 성립하는가** — 어느 모듈에서도 참인가(언어·프레임워크 함정, 동시성, 입력 검증) → `docs/checks/common.md`
 - 근거가 **이 프로젝트의 공용 클래스·인프라·팀 규약**이면 범용이 아니다 → 그 모듈의 `docs/checks/{module}.md`
-- 그 외 전부 → `docs/checks/{module}.md` (`{module}` = 최상위 모듈/서비스 디렉토리 이름. 파일이 없으면 첫 항목이니 `${CLAUDE_PLUGIN_ROOT}/templates/docs-tree/checks/_template.md` 로 만든다)
+- 그 외 전부 → `docs/checks/{module}.md` (`{module}` = 최상위 모듈/서비스 디렉토리 이름. 파일이 없으면 첫 항목이니 `${HNS_PLUGIN_ROOT}/templates/docs-tree/checks/_template.md` 로 만든다)
 - 불명확하면 **추측하지 말고 묻는다**.
 
 ## 3. 기록

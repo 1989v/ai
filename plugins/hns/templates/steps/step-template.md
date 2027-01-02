@@ -31,15 +31,10 @@
 
 ## 검증 절차
 
-1. 위 AC 커맨드를 실행한다.
-2. 가드레일 체크리스트를 확인한다:
-   - architecture 문서의 디렉토리 구조/의존성 방향을 따르는가?
-   - CLAUDE.md의 CRITICAL 규칙을 위반하지 않았는가?
-   - spec.md의 범위를 벗어나거나 누락하지 않았는가?
-3. 결과에 따라 `steps/index.json`의 해당 step을 업데이트한다:
-   - 성공 → `"status": "completed"`, `"summary": "산출물 한 줄 요약"`
-   - 수정 3회 후에도 실패 → `"status": "error"`, `"error_message": "구체적 에러"`
-   - 사용자 개입 필요(API키·외부인증·수동설정) → `"status": "blocked"`, `"blocked_reason": "사유"` 후 즉시 중단
+1. 구현 후 명령·범위를 통합 검증 담당에게 넘긴다. 필수 프로젝트 게이트 외에는 step별 중복 검증을 하지 않는다.
+2. architecture·프로젝트 지시·spec·docs/checks 범위를 확인한다.
+3. `completed`는 구현 체크포인트이며 summary에 `implemented; awaiting integrated verification`를 남긴다. 검증 성공은 최종 통합 근거가 있을 때만 표시한다.
+4. 새 pre-impl·BLOCK·사용자 개입이 필요하면 중단한다. 재시도는 공용 work-contract의 중단 기준을 따른다.
 
 ## 금지사항
 

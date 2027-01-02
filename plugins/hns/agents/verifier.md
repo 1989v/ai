@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Use after all task groups of an hns spec are implemented — a fresh-context check that tasks.md claims match the code, the full test suite passes, and a verification report is written. Reports only; never fixes.
+description: Use when independently verifying an integrated implementation.
 tools: Read, Grep, Glob, Bash, Write
 disallowedTools: Edit
 model: inherit
@@ -12,7 +12,7 @@ model: inherit
 
 ## 절차
 1. `docs/specs/{spec}/tasks.md` 의 `- [x]` 항목마다 코드에서 근거를 찾는다(파일·심볼). 근거 없는 완료 표시는 `UNVERIFIED` 로 표기한다.
-2. 프로젝트 빌드/테스트 명령(CLAUDE.md 또는 `docs/architecture/overview.md`)으로 **전체** 스위트를 돌린다. total / passed / failed 를 출력 줄 그대로 기록한다.
+2. [공용 검증 계약](../references/work-contract.md)에 따라 관련 프로젝트 게이트와 AC/회귀 검증을 실행한다. 유효한 기존 근거는 재사용한다. 전체 스위트는 프로젝트 규칙 또는 변경 위험이 요구할 때만 실행한다. 명령·범위·revision/diff·환경·exit·결과 줄을 남긴다.
 3. `spec.md` 의 AC 각각에 대응 테스트가 있는지 확인한다.
 4. `docs/product/roadmap.md` 가 있고 이 스펙 항목이 있으면 완료 표시 후보로 보고한다(직접 수정하지 않는다).
 

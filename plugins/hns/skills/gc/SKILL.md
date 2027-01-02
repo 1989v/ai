@@ -1,11 +1,13 @@
 ---
 name: gc
-description: Use to run harness garbage collection — dead code, doc drift, rule violations, and stale harness items — via the gc-agent, producing harness-gc-report.md.
+description: Use to run harness garbage collection.
 disable-model-invocation: true
 argument-hint: "[--docs | --doctor]"
 ---
 
 # /hns:gc
+
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
 
 ## Purpose
 프로젝트의 코드/문서/하네스를 청소한다.
@@ -29,8 +31,8 @@ Follow `@references/gc-protocol.md` for scan modes and report format.
 
 ### `--docs` 서브플로우 순서
 
-1. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_map.py` → lock 갱신
-2. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_scan.py --base HEAD` → 영향 문서 리포트
+1. `python3 "${HNS_PLUGIN_ROOT}/scripts/doc_map.py"` → lock 갱신
+2. `python3 "${HNS_PLUGIN_ROOT}/scripts/doc_scan.py" --base HEAD` → 영향 문서 리포트
 3. 리포트 출력 (impacted docs, new sources, dangling docs)
 4. 사람이 문서 수정 → `doc_map.py` 재실행 → lock 커밋
 
@@ -38,7 +40,7 @@ Follow `@references/gc-protocol.md` for scan modes and report format.
 
 ### `--doctor` 서브플로우 순서
 
-1. `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doctor.py . --output-json docs/verify/DOCTOR_REPORT.json --output-md docs/verify/DOCTOR_REPORT.md`
+1. `python3 "${HNS_PLUGIN_ROOT}/scripts/doctor.py" . --output-json docs/verify/DOCTOR_REPORT.json --output-md docs/verify/DOCTOR_REPORT.md`
 2. `DOCTOR_REPORT.json`을 읽어 layer별 findings 분류
 3. 우선순위 fix 순서: L3 broken-link → L1 index → L2 agent → L4 evidence
 4. 배치 크기 제한: **1회 실행당 최대 20개 findings**
@@ -61,7 +63,7 @@ Follow `@references/gc-protocol.md` for scan modes and report format.
 
 ## Execution
 
-0. Delegate to `hns:gc-agent` with the mode and `${CLAUDE_PLUGIN_ROOT}/scripts` path
+0. Delegate to `hns:gc-agent` with the mode and `${HNS_PLUGIN_ROOT}/scripts` path
 1. Perform full scan per `@references/gc-protocol.md`
 2. Report generated at project root
 3. User reviews and approves auto-fixes

@@ -18,7 +18,8 @@ base=$(basename "$file"); match=0
 for g in $globs; do case "$base" in $g) match=1 ;; esac; done
 [ $match -eq 0 ] && exit 0
 
-out=$(cd "$HNS_PROJECT" && bash -c "${lint//\{file\}/$file}" 2>&1)
+printf -v quoted_file '%q' "$file"
+out=$(cd "$HNS_PROJECT" && bash -c "${lint//\{file\}/$quoted_file}" 2>&1)
 rc=$?
 [ $rc -eq 0 ] && exit 0
 printf '린트 실패 (exit %s): %s\n%s' "$rc" "$file" "$(printf '%s\n' "$out" | tail -20)" | hns_emit PostToolUse additionalContext

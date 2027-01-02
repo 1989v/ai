@@ -7,6 +7,8 @@ argument-hint: "[--spec path]"
 
 # /hns:wrapup
 
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
+
 ## 1. 수집
 `context/progress.md`(있으면) · `git log --oneline -20` · 검증 리포트(verify · validate · drift-check) · 이 대화의 오류·재시도·블로커.
 
@@ -21,7 +23,7 @@ argument-hint: "[--spec path]"
 ## 3. 실패 분류 → evolve
 | 유형 | 신호 | 대상 (`hns:evolve` 표) |
 |---|---|---|
-| 반복 코딩 실수 | 같은 오류 2회+, 검증 루프 3회 초과 | 훅 또는 규칙 |
+| 반복 코딩 실수 | 같은 오류 2회+, 검증 반복 한도 도달 | 훅 또는 규칙 |
 | 아키텍처 위반 | validate --code FAIL | `.claude/rules/` 또는 CLAUDE.md |
 | 스펙 부족 | drift-check FAIL, 구현 중 재해석 | 리뷰어 체크리스트 |
 | 도구 오용 | 서브에이전트 과용, 수동 반복 | `hns:agent-behavior` |

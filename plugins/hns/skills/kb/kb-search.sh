@@ -5,8 +5,13 @@
 #   kb-search.sh --page <name>            페이지 파일 경로 + updated 날짜
 # 설정: HNS_KB_PATH (환경변수 > .claude/hns-hooks.env). 없으면 아무것도 내지 않고 exit 0.
 set -u
-PROJECT="${CLAUDE_PROJECT_DIR:-$PWD}"; ENV_FILE="$PROJECT/.claude/hns-hooks.env"
+PROJECT="${HNS_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}}"
+ENV_FILE="$PROJECT/.claude/hns-hooks.env"
+CODEX_ENV_FILE="$PROJECT/.codex/hns-hooks.env"
 KB="${HNS_KB_PATH:-}"
+if [ -z "$KB" ] && [ "${HNS_RUNTIME:-}" = "codex" ] && [ -f "$CODEX_ENV_FILE" ]; then
+  KB=$(sed -n 's/^HNS_KB_PATH=//p' "$CODEX_ENV_FILE" | head -1 | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")
+fi
 if [ -z "$KB" ] && [ -f "$ENV_FILE" ]; then
   KB=$(sed -n 's/^HNS_KB_PATH=//p' "$ENV_FILE" | head -1 | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//")
 fi

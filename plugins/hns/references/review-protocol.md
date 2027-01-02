@@ -16,7 +16,7 @@ Universal review protocol used by every `hns:spec-reviewer` run (architecture, d
 - Read `docs/standards/`, `docs/conventions/`, and `.claude/rules/` entries relevant to the review dimension (by filename and headings)
 - Read `docs/checks/common.md` and `docs/checks/{module}.md` for every module the change touches (the scar list — same file the implementer self-checked against; hunt it for violations, not for compliance). Missing file = no scars yet, which is normal
 - Service-local `CLAUDE.md` next to the code under review counts as a standard
-- If `HNS_KB_PATH` is configured, run `${CLAUDE_PLUGIN_ROOT}/skills/kb/kb-search.sh <keywords>` and treat matching concept pages as standards; cite `[[page]] (vault, updated)`. Repo docs win on conflict — report the conflict
+- Reuse the supplied KB evidence. Only for a new uncovered decision, if `HNS_KB_PATH` is configured, run `${HNS_PLUGIN_ROOT}/skills/kb/kb-search.sh <keywords>` and treat matching concept pages as standards; cite `[[page]] (vault, updated)`. Repo docs win on conflict — report the conflict
 
 ## Stage 4: Code Evidence
 - Grep/Glob for referenced classes, modules, APIs in codebase

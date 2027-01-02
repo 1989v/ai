@@ -1,32 +1,37 @@
 ---
 name: shape-spec
-description: Use to turn a feature request into clear, testable requirements before any spec is written — creates the spec folder and runs the ambiguity-gated interview in the main conversation.
+description: Use when feature requirements still contain unresolved decisions.
 user-invocable: false
 ---
 
 # shape-spec
 
+Runtime: [shared contract](../../references/runtime.md); resolve paths before commands.
+
 메인 컨텍스트에서 실행한다(서브에이전트는 사용자에게 질문할 수 없다).
 
 ## 산출물
-`docs/specs/YYYY-MM-DD-{kebab-name}/` 아래 `planning/initialization.md` · `planning/requirements.md` · `planning/test-quality.md` · `planning/shaping-state.yml` · `context/open-questions.yml`.
+`docs/specs/YYYY-MM-DD-{kebab-name}/` 아래 `planning/initialization.md` · `planning/requirements.md` · `planning/test-quality.md`(--deep만 `planning/shaping-state.yml`) · `context/open-questions.yml`.
 
 ## 1. 초기화
 ```bash
 SPEC="docs/specs/$(date +%Y-%m-%d)-{name}"; mkdir -p "$SPEC"/{planning/visuals,context,implementation,verifications}
 ```
-사용자 요청 원문을 `planning/initialization.md` 에 그대로 저장한다. `planning/shaping-state.yml` 이 이미 있으면 마지막 라운드부터 재개한다.
+`planning/initialization.md`에는 승인된 범위·필요 요구사항·결정만 기록한다. 프롬프트·대화·개인 경로·사용 이력을 복사하거나 커밋하지 않는다. 기존 산출물이 있으면 확정된 결정부터 이어간다. shaping-state는 --deep에서만 만든다.
 
 ## 2. 컨텍스트
-- `docs/product/mission.md` · `roadmap.md` · `glossary.md`(있으면). 사전의 `Avoid:` 동의어를 사용자가 쓰면 먼저 바로잡는다.
-- 브라운필드 판정: 관련 소스가 있고 요청이 그것을 고치는 것이면 브라운필드 → `Explore` 로 관련 코드를 먼저 지도화한다. **코드가 답하는 것은 묻지 않는다**; 코드 때문에 생긴 질문은 파일·심볼을 인용한다. **위키가 답하는 것도 묻지 않는다** — `"${CLAUDE_PLUGIN_ROOT}/skills/kb/kb-search.sh" <키워드>` 를 컴포넌트명으로 한 번 돌리고, 관련 결정·함정 페이지가 있으면 최대 3개를 읽어 `[[page]] (볼트, updated)` 로 인용한다(`hns:kb`).
+- 이번 결정과 관련된 `docs/product/mission.md` · `roadmap.md` · `glossary.md`만(이미 읽었으면 재사용). 사전의 `Avoid:` 동의어를 사용자가 쓰면 먼저 바로잡는다.
+- 브라운필드는 관련 코드와 기존 결정부터 확인한다. 코드가 답하는 것은 묻지 않는다. 레포 밖 지식이 필요한 미해결 결정이 있고 기존 KB 근거가 없을 때만 helper를 한 번 조회한다. 최대 세 관련 페이지를 읽고 출처·updated를 인용한다. 런타임별 helper 환경은 adapter를 따른다.
 - 이전 스펙 `docs/specs/*/planning/requirements.md` 에서 이미 확정된 사실을 재활용한다.
 
-## 3. 인터뷰 — `references/ambiguity-gating-protocol.md`
-- 임계값 `hns.shape.ambiguityThreshold` (프로젝트 → 사용자 settings → 기본 0.2) 를 밝힌다.
-- Round 0 토폴로지(1–6 컴포넌트) 확인 → 매 라운드 가장 약한 차원 하나에 **한 질문**(`AskUserQuestion`, 선택지 + 자유 입력) → 점수 갱신·온톨로지 추적 → 챌린지 모드(R4 Contrarian / R6 Simplifier / R8 Ontologist) → 정지 조건(R3+ 조기 종료, R10 소프트, R20 하드, 정체).
-- 반드시 다루는 것: 재사용할 기존 코드, 실패 의미(재시도·멱등성), 관측 방법(어떻게 디버깅할지), 범위 밖, 시각 자료(`planning/visuals/` 를 `ls` 로 확인하고 있으면 Read).
-- 답은 해석하지 말고 그대로 적는다.
+## 3. 결정 확인
+기본/`--quick`: 코드와 기존 문서로 확인할 수 없는 결정 중 범위·행동·인수조건을
+바꾸는 것만 한 번에 하나씩 묻는다. 요청이 충분하면 바로 요구사항을 쓴다.
+목표·범위 밖·실패 의미·검증 방법은 관련이 있을 때만 확인한다.
+답에서 필요한 결정만 보존하고 미해결 구현 전 결정을 `pre-impl`로 기록한다.
+점수·라운드·토폴로지 표·챌린지는 기본 절차에 넣지 않는다.
+`--deep`을 명시한 경우에만 [심층 인터뷰](../../references/ambiguity-gating-protocol.md)를
+사용한다. 상위 중단 조건은 심층 모드에도 우선한다.
 
 ## 4. 테스트 전략 — `planning/test-quality.md`
 시나리오를 unit / integration / component / e2e 에 배정하고 critical path 를 표시한다. 스택 중립.
@@ -37,6 +42,6 @@ SPEC="docs/specs/$(date +%Y-%m-%d)-{name}"; mkdir -p "$SPEC"/{planning/visuals,c
 
 ## 완료
 ```
-Spec shaped: {folder}  (ambiguity {score}%, threshold {t}, rounds {n})
+Spec shaped: {folder} (resolved decisions / remaining pre-impl)
 Next: hns:write-spec
 ```
